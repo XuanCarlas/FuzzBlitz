@@ -1,136 +1,139 @@
-# FuzzBlitz
+<div align="center">
 
-Это мощный и быстрый инструмент для фаззинга веб-приложений. 
+# ⚡ FuzzBlitz
 
-Он предназначен для поиска скрытых путей, endpoints и уязвимостей на веб-серверах. 
+**Fast multithreaded web fuzzer for discovering hidden paths, endpoints and vulnerabilities.**
 
-Инструмент поддерживает многопоточность, что позволяет значительно ускорить процесс сканирования.
+![Python](https://img.shields.io/badge/Python-3.x-2979ff?style=for-the-badge&logo=python&logoColor=white)
+![Category](https://img.shields.io/badge/Fuzzing-00c853?style=for-the-badge)
+![Stars](https://img.shields.io/github/stars/XuanCarlas/FuzzBlitz?style=for-the-badge&color=2979ff)
 
-FuzzBlitz идеально подходит для пентестеров, разработчиков и security-исследователей.
+[English](#en) · [Русский](#ru)
 
-Основные возможности:
+</div>
 
-    Многопоточность: Использует несколько потоков для одновременного выполнения запросов.
+> ⚠️ **For authorized testing only.** Use it only on systems you own or have written permission to test. / **Только для легального использования** — на своих системах или с письменного разрешения владельца.
 
-    Поддержка различных HTTP-методов: GET, POST, PUT, DELETE.
+<a id="en"></a>
 
-    Гибкая настройка запросов: Возможность добавления заголовков и данных.
+## 🇬🇧 English
 
-    Расширения: Поддержка добавления расширений (например, .php, .html) к словарю.
+FuzzBlitz brute-forces paths and endpoints on a web application from a wordlist, using many threads, any HTTP method, custom headers and request bodies — and saves the hits to JSON.
 
-    Сохранение результатов: Результаты сканирования можно сохранить в JSON-файл.
+### ✅ Features
 
-    Простота использования: Легко настраивается и запускается из командной строки.
+| Feature | Details |
+|---|---|
+| **Multithreaded** | `-t` threads (default 10) |
+| **HTTP methods** | GET, POST, PUT, DELETE (`-X`) |
+| **Custom requests** | headers (`-H`) and body data (`-d`) |
+| **Extensions** | append `.php`, `.html`… to every word (`-e`) |
+| **Output** | JSON report with URL, status and length (`-o`) |
 
------
+### ⚡ Quick start
 
-Как пользоваться инструментом
+```bash
+pip install requests
+python FuzzBlitz.py -u http://example.com/ -w wordlist.txt -t 20 -e .php .html -o results.json
+```
 
-Установка:
+### 📋 Example output
 
-    Убедитесь, что у вас установлен Python 3.x.
+```text
+[*] Starting FuzzBlitz on http://example.com/ with 10 threads...
+[+] Found: http://example.com/admin (Status: 200)
+[+] Found: http://example.com/login (Status: 200)
+[+] Results saved to results.json
+```
 
-    Установите необходимые зависимости: pip install requests
+⭐ **If FuzzBlitz is useful, please star the repo — it helps others find it.**
 
-    
-Запуск инструмента:
+---
 
-Инструмент запускается из командной строки. Основные параметры:
+<a id="ru"></a>
 
-    -u или --url: Базовый URL для фаззинга (обязательный параметр).
+## 🇷🇺 Русский
 
-    -w или --wordlist: Путь к файлу со словарем (обязательный параметр).
+FuzzBlitz — быстрый многопоточный фаззер веб-приложений на Python. Ищет скрытые пути, endpoints и уязвимости на веб-серверах. Подходит для пентестеров, разработчиков и security-исследователей.
 
-    -t или --threads: Количество потоков (по умолчанию 10).
+### Возможности
 
-    -e или --extensions: Расширения для добавления к словарю (например, .php, .html).
+- **Многопоточность** — одновременное выполнение множества запросов.
+- **HTTP-методы** — GET, POST, PUT, DELETE.
+- **Гибкие запросы** — свои заголовки и данные.
+- **Расширения** — добавление `.php`, `.html` и др. к словам из словаря.
+- **Сохранение результатов** в JSON.
 
-    -X или --method: HTTP-метод (GET, POST, PUT, DELETE). По умолчанию GET.
+### Установка
 
-    -H или --headers: Пользовательские заголовки (например, Authorization: Bearer token).
+```bash
+# нужен Python 3.x
+pip install requests
+```
 
-    -d или --data: Данные для отправки с POST/PUT запросами.Примеры использования
+### Параметры
 
------
+| Параметр | Описание |
+|---|---|
+| `-u`, `--url` | Базовый URL (обязательный) |
+| `-w`, `--wordlist` | Путь к словарю (обязательный) |
+| `-t`, `--threads` | Количество потоков (по умолчанию 10) |
+| `-e`, `--extensions` | Расширения, например `.php .html` |
+| `-X`, `--method` | HTTP-метод: GET, POST, PUT, DELETE (по умолчанию GET) |
+| `-H`, `--headers` | Пользовательские заголовки |
+| `-d`, `--data` | Данные для POST/PUT |
+| `-o`, `--output` | Файл для сохранения результатов (JSON) |
 
-    Базовый фаззинг:python fuzzblitz.py -u http://example.com/ -w wordlist.txt
-    
+### Примеры
 
-    Фаззинг с расширениями: python fuzzblitz.py -u http://example.com/ -w wordlist.txt -e .php .html
-    
+```bash
+# базовый фаззинг
+python FuzzBlitz.py -u http://example.com/ -w wordlist.txt
 
-    Фаззинг с использованием 20 потоков: python fuzzblitz.py -u http://example.com/ -w wordlist.txt -t 20
-    
+# с расширениями и 20 потоками
+python FuzzBlitz.py -u http://example.com/ -w wordlist.txt -e .php .html -t 20
 
-    Фаззинг с POST-запросами и данными: python fuzzblitz.py -u http://example.com/ -w wordlist.txt -X POST -d "param1=value1&param2=value2"
-    
+# POST-запросы с данными
+python FuzzBlitz.py -u http://example.com/ -w wordlist.txt -X POST -d "param1=value1&param2=value2"
 
-    Фаззинг с пользовательскими заголовками: python fuzzblitz.py -u http://example.com/ -w wordlist.txt -H "Authorization: Bearer token" "Content-Type: application/json"Пример словаря (wordlist.txt)
+# свои заголовки
+python FuzzBlitz.py -u http://example.com/ -w wordlist.txt -H "Authorization: Bearer token" "Content-Type: application/json"
 
- 
- -----
+# сохранить результат
+python FuzzBlitz.py -u http://example.com/ -w wordlist.txt -o results.json
+```
 
-Создайте текстовый файл wordlist.txt с путями для фаззинга, например:
+### Пример словаря (`wordlist.txt`)
 
-
+```text
 admin
 login
 test
 backup
 api
 user
+```
 
------
+### Пример вывода
 
-Пример вывода
-
-После запуска инструмента вы увидите вывод в консоли:
-
+```text
 [*] Starting FuzzBlitz on http://example.com/ with 10 threads...
 [+] Found: http://example.com/admin (Status: 200)
 [+] Found: http://example.com/login (Status: 200)
 [-] Not found: http://example.com/test (Status: 404)
-[-] Not found: http://example.com/backup (Status: 404)
 
 [+] FuzzBlitz completed!
 [*] Total time: 12.34 seconds
-[+] Valid paths found:
-URL: http://example.com/admin, Status: 200, Length: 1234
-URL: http://example.com/login, Status: 200, Length: 5678
 [+] Results saved to results.json
+```
 
------
+### Формат `results.json`
 
-Сохранение результатов
-
-Если указан параметр -o, результаты будут сохранены в JSON-файл. Пример содержимого файла results.json:
-
-
+```json
 [
-    {
-        "url": "http://example.com/admin",
-        "status": 200,
-        "length": 1234
-    },
-    {
-        "url": "http://example.com/login",
-        "status": 200,
-        "length": 5678
-    }
+  { "url": "http://example.com/admin", "status": 200, "length": 1234 },
+  { "url": "http://example.com/login", "status": 200, "length": 5678 }
 ]
+```
 
------
- 
- 
-Сохранение результатов в файл: python fuzzblitz.py -u http://example.com/ -w wordlist.txt -o results.json -o или --output: Файл для сохранения результатов в формате JSON.
-
-
------
-
-Используйте его только в законных целях!
-
-    
-
-    
-    
-    
+**Используйте только в законных целях.**
